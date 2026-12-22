@@ -133,7 +133,7 @@ aside>div{padding:16px 20px}
     <div class="txt">
       <h1>Seu estilo tem <span class="chrome">alma</span></h1>
       <p>Moda jovem do street à grife, passando pelo casual de todo dia. Loja 100% online: monte sua sacola aqui e feche o pedido com a gente no direct.</p>
-      <div class="cta"><a class="btn s" href="#colecao">Ver a coleção</a><a class="btn o" href="https://instagram.com/s0ul2k_">@s0ul2k_</a></div>
+      <div class="cta"><a class="btn s" href="#colecao">Ver a coleção</a><a class="btn o" href="https://instagram.com/s0ul2k">@s0ul2k</a></div>
       <div class="styles"><span>Street</span><span>Grife</span><span>Casual</span></div>
     </div>
     <div class="art"><img src="img/soul-cromado.webp" alt="Logo Soul em letras cromadas, com a lua mascote e estrelas" width="1100" height="1100"></div>
@@ -172,12 +172,12 @@ aside>div{padding:16px 20px}
     <ol class="steps">
       <li><h3>Escolha as peças</h3><span>Selecione o tamanho e adicione à sacola.</span></li>
       <li><h3>Copie o pedido</h3><span>Na sacola, toque no botão e a lista é copiada.</span></li>
-      <li><h3>Mande no direct</h3><span>Cole a lista no direct do @s0ul2k_.</span></li>
+      <li><h3>Mande no direct</h3><span>Cole a lista no direct do @s0ul2k.</span></li>
       <li><h3>Combine com a gente</h3><span>Pagamento e entrega são acertados pela conversa.</span></li>
     </ol>
     <div class="online">
       <div><h3>Loja só online</h3><p>Ainda não temos loja física. Todo o atendimento é pelo Instagram.</p></div>
-      <a class="btn s" href="https://instagram.com/s0ul2k_">Seguir @s0ul2k_</a>
+      <a class="btn s" href="https://instagram.com/s0ul2k">Seguir @s0ul2k</a>
     </div>
   </div>
 </section>
@@ -185,7 +185,7 @@ aside>div{padding:16px 20px}
 <footer class="band">
   <div class="wrap">
     <img src="img/soul-branco.png" alt="Soul" width="59" height="64">
-    <span>Instagram: <a href="https://instagram.com/s0ul2k_">@s0ul2k_</a></span>
+    <span>Instagram: <a href="https://instagram.com/s0ul2k">@s0ul2k</a></span>
     <span>© 2026 Soul</span>
   </div>
 </footer>
@@ -196,8 +196,8 @@ aside>div{padding:16px 20px}
   <div class="items" id="items"></div>
   <div class="bfoot">
     <div class="row"><span>Total</span><b id="total">R$ 0,00</b></div>
-    <a class="btn s" id="send" href="https://ig.me/m/s0ul2k_" aria-disabled="true">Copiar pedido e abrir o direct</a>
-    <small>A lista do pedido é copiada. É só colar na conversa com o @s0ul2k_.</small>
+    <a class="btn s" id="send" href="https://ig.me/m/s0ul2k" aria-disabled="true">Copiar pedido e abrir o direct</a>
+    <small>A lista do pedido é copiada. É só colar na conversa com o @s0ul2k.</small>
   </div>
 </aside>
 <div class="toast" id="toast" role="status"></div>
@@ -255,7 +255,7 @@ const renderGrid = () => {
       <div class="sizes" role="group" aria-label="Tamanho">${p.sizes.map(s => `<button data-p="${p.id}" data-s="${s}" aria-pressed="${sel===s}">${s}</button>`).join('')}</div>
       <button class="add" data-add="${p.id}" ${sel?'':'disabled'}>${sel?'Adicionar à sacola':'Escolha o tamanho'}</button>
     </article>`;
-  }).join('') : `<p class="soon">Peças ${state.cat} chegando em breve. Fique de olho no <a href="https://instagram.com/s0ul2k_">@s0ul2k_</a>.</p>`;
+  }).join('') : `<p class="soon">Peças ${state.cat} chegando em breve. Fique de olho no <a href="https://instagram.com/s0ul2k">@s0ul2k</a>.</p>`;
 };
 const orderText = () => {
   const tot = state.bag.reduce((a,b) => a + b.q*find(b.id).price, 0);
@@ -295,7 +295,7 @@ document.addEventListener('click', e => {
 $('send').addEventListener('click', () => {
   const txt = orderText();
   try {
-    navigator.clipboard.writeText(txt).then(() => toast('Pedido copiado! Cole no direct do @s0ul2k_'), () => toast('Não deu para copiar. Mande a lista da sacola no direct.'));
+    navigator.clipboard.writeText(txt).then(() => toast('Pedido copiado! Cole no direct do @s0ul2k'), () => toast('Não deu para copiar. Mande a lista da sacola no direct.'));
   } catch { toast('Não deu para copiar. Mande a lista da sacola no direct.'); }
 });
 $('openBag').onclick = () => bag(true);
