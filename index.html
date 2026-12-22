@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soul</title>
+<meta name="claude:search" content="Site da Soul, loja de roupas online para o público jovem, com estilos street, grife e casual. Tem vitrine com filtros, escolha de tamanho e uma sacola que copia o pedido para mandar no direct do Instagram. Visual preto, branco e prata cromado, com o logo da marca e um mascote de lua, como uma landing page de e-commerce de streetwear.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#f4f4f6;--soft:#a3a5ad;--card:#0f0f11;--line:#2a2b30;--silver:linear-gradient(135deg,#f7f7fa 0%,#b9bcc6 45%,#eef0f4 60%,#8d909b 100%)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Inter,sans-serif;line-height:1.05;margin:0;font-weight:800}
+h1{font-size:clamp(34px,5vw,54px)}
+h2{font-size:clamp(28px,3.8vw,44px)}
+h3{font-size:17px;font-weight:600;line-height:1.25}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.chrome{background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+header{position:sticky;top:0;z-index:20;background:#000d;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;padding:8px max(5vw,16px);max-width:none}
+.logo{margin-right:auto;display:block}
+.logo img{height:46px;width:auto}
+nav{display:flex;gap:4px}
+nav a{text-decoration:none;padding:10px 12px;border-radius:8px;color:var(--soft);font-weight:500}
+nav a:hover{color:#fff;background:#ffffff12}
+@media(max-width:680px){nav{display:none}}
+.bagbtn{background:var(--silver);color:#000;border:0;border-radius:999px;padding:0 18px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px}
+.bagbtn b{background:#000;color:#fff;border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px}
+
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,4vw,56px);align-items:center}
+.hero .txt{display:grid;gap:22px}
+.hero p{font-size:18px;color:var(--soft);max-width:44ch}
+.hero .art{position:relative}
+.hero .art img{width:100%;height:auto;aspect-ratio:1}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;border:1.5px solid transparent;text-align:center}
+.btn.s{background:var(--silver);color:#000}
+.btn.o{border-color:#ffffff55;color:#fff}
+.btn.o:hover{background:#ffffff14}
+.styles{display:flex;gap:8px;flex-wrap:wrap}
+.styles span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:#d8d9de}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .art{order:-1;max-width:520px;margin:0 auto;width:100%}}
+
+.strip{border-block:1px solid var(--line);padding:18px max(5vw,16px);display:flex;justify-content:center;gap:clamp(18px,5vw,64px);flex-wrap:wrap;font:600 clamp(16px,2.2vw,22px) Unbounded,sans-serif}
+
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:500}
+.chips button[aria-pressed=true]{background:var(--silver);color:#000;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;display:grid;gap:10px;align-content:start}
+.pic{border-radius:14px;aspect-ratio:1;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 30% 25%,#3a3c44,#16171b 70%)}
+.pic svg{width:76%;height:auto}
+.pic.l{background:radial-gradient(circle at 30% 25%,#ffffff,#c4c7cf 75%)}
+.tag{position:absolute;top:10px;left:10px;background:#fff;color:#000;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
+.pic.l .tag{background:#000;color:#fff}
+.meta{display:flex;justify-content:space-between;gap:8px;color:var(--soft);font-size:14px}
+.price{font-weight:700;font-size:18px}
+.sizes{display:flex;gap:6px;flex-wrap:wrap}
+.sizes button{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:500}
+.sizes button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.add{min-height:46px;border-radius:12px;border:0;background:var(--silver);color:#000;font-weight:700}
+.add:disabled{background:#1d1e22;color:var(--soft);cursor:not-allowed}
+.note{font-size:13px;color:var(--soft);margin-top:18px}
+
+.soul{background:#0a0a0c;border-block:1px solid var(--line)}
+.soul .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center}
+.soul img{width:100%;max-width:440px;margin:0 auto}
+.soul p{color:var(--soft);font-size:17px;margin-top:16px;max-width:58ch}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.trio div{border:1px solid var(--line);border-radius:16px;padding:18px;background:#000}
+.trio b{display:block;font:800 22px Unbounded,sans-serif;margin-bottom:6px}
+.trio span{color:var(--soft);font-size:15px}
+@media(max-width:820px){.soul .wrap{grid-template-columns:minmax(0,1fr)}.soul img{max-width:300px}}
+@media(max-width:520px){.trio{grid-template-columns:minmax(0,1fr)}}
+
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px;counter-reset:s}
+.steps li{list-style:none;border-top:2px solid #fff;padding-top:14px;display:grid;gap:6px}
+.steps li::before{counter-increment:s;content:counter(s);font:800 34px Unbounded,sans-serif}
+.steps span{color:var(--soft);font-size:15px}
+.steps{padding:0}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.steps{grid-template-columns:minmax(0,1fr)}}
+.online{margin-top:32px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between;border:1px solid var(--line);border-radius:20px;padding:22px}
+.online p{color:var(--soft)}
+
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer img{height:64px;width:auto}
+
+.shade{position:fixed;inset:0;background:#000b;z-index:30;opacity:0;pointer-events:none;transition:opacity .2s}
+.shade.on{opacity:1;pointer-events:auto}
+aside{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#0b0b0d;border-left:1px solid var(--line);z-index:31;transform:translateX(100%);transition:transform .25s;display:grid;grid-template-rows:auto 1fr auto;visibility:hidden}
+aside.on{transform:none;visibility:visible}
+aside>div{padding:16px 20px}
+.bhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px}
+.items{overflow-y:auto;display:grid;gap:14px;align-content:start}
+.it{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center}
+.it .pic{border-radius:10px}
+.it small{color:var(--soft);display:block}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.empty{color:var(--soft);text-align:center;padding:24px 0;display:grid;justify-items:center;gap:12px}
+.empty img{width:120px}
+.bfoot{border-top:1px solid var(--line);display:grid;gap:12px}
+.bfoot .row{display:flex;justify-content:space-between;font-size:18px}
+.bfoot .btn[aria-disabled=true]{opacity:.4;pointer-events:none}
+.bfoot small{color:var(--soft);font-size:13px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140px);background:#fff;color:#000;padding:12px 20px;border-radius:999px;z-index:40;transition:transform .25s;font-weight:500;max-width:calc(100% - 32px);text-align:center}
+.toast.on{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Soul, início"><img src="img/soul-branco.png" alt="Soul" width="42" height="46"></a>
+    <nav><a href="#colecao">Coleção</a><a href="#a-soul">A Soul</a><a href="#comprar">Como comprar</a></nav>
+    <button class="bagbtn" id="openBag" aria-label="Abrir sacola">Sacola <b id="count">0</b></button>
+  </div>
+</header>
+
+<section class="band hero" id="inicio">
+  <div class="wrap">
+    <div class="txt">
+      <h1>Seu estilo tem <span class="chrome">alma</span></h1>
+      <p>Moda jovem do street à grife, passando pelo casual de todo dia. Loja 100% online: monte sua sacola aqui e feche o pedido com a gente no direct.</p>
+      <div class="cta"><a class="btn s" href="#colecao">Ver a coleção</a><a class="btn o" href="https://instagram.com/s0ul2k_">@s0ul2k_</a></div>
+      <div class="styles"><span>Street</span><span>Grife</span><span>Casual</span></div>
+    </div>
+    <div class="art"><img src="img/soul-cromado.webp" alt="Logo Soul em letras cromadas, com a lua mascote e estrelas" width="1100" height="1100"></div>
+  </div>
+</section>
+
+<div class="strip"><span class="chrome">Street</span><span>✦</span><span class="chrome">Grife</span><span>✦</span><span class="chrome">Casual</span></div>
+
+<section class="band" id="colecao">
+  <div class="wrap">
+    <div class="head">
+      <h2>Coleção</h2>
+      <div class="chips" id="chips" role="group" aria-label="Filtrar por estilo"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="note">Peças e preços desta vitrine são exemplos, para trocar pelos da Soul.</p>
+  </div>
+</section>
+
+<section class="band soul" id="a-soul">
+  <div class="wrap">
+    <img src="img/lua.webp" alt="Mascote da Soul: uma lua cromada com estrelas em volta" width="700" height="490">
+    <div>
+      <h2>Três estilos, uma <span class="chrome">alma</span></h2>
+      <p>A Soul nasceu para quem não se prende a uma tribo só. Num dia é moletom largo e tênis, no outro é peça de grife, no fim de semana é o básico bem escolhido. A gente junta tudo isso num lugar só.</p>
+      <div class="trio">
+        <div><b class="chrome">Street</b><span>Peças largas, estampas e atitude para a rua.</span></div>
+        <div><b class="chrome">Grife</b><span>Marcas e peças especiais para se destacar.</span></div>
+        <div><b class="chrome">Casual</b><span>O básico que combina com tudo, todo dia.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="comprar">
+  <div class="wrap">
+    <h2>Como comprar</h2>
+    <ol class="steps">
+      <li><h3>Escolha as peças</h3><span>Selecione o tamanho e adicione à sacola.</span></li>
+      <li><h3>Copie o pedido</h3><span>Na sacola, toque no botão e a lista é copiada.</span></li>
+      <li><h3>Mande no direct</h3><span>Cole a lista no direct do @s0ul2k_.</span></li>
+      <li><h3>Combine com a gente</h3><span>Pagamento e entrega são acertados pela conversa.</span></li>
+    </ol>
+    <div class="online">
+      <div><h3>Loja só online</h3><p>Ainda não temos loja física. Todo o atendimento é pelo Instagram.</p></div>
+      <a class="btn s" href="https://instagram.com/s0ul2k_">Seguir @s0ul2k_</a>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <img src="img/soul-branco.png" alt="Soul" width="59" height="64">
+    <span>Instagram: <a href="https://instagram.com/s0ul2k_">@s0ul2k_</a></span>
+    <span>© 2026 Soul</span>
+  </div>
+</footer>
+
+<div class="shade" id="shade"></div>
+<aside id="bag" aria-label="Sacola de compras">
+  <div class="bhead"><h3>Sua sacola</h3><button class="x" id="closeBag" aria-label="Fechar sacola">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="bfoot">
+    <div class="row"><span>Total</span><b id="total">R$ 0,00</b></div>
+    <a class="btn s" id="send" href="https://ig.me/m/s0ul2k_" aria-disabled="true">Copiar pedido e abrir o direct</a>
+    <small>A lista do pedido é copiada. É só colar na conversa com o @s0ul2k_.</small>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const shapes = {
+  camiseta:'M66 40 L44 50 L18 80 L40 100 L56 86 L56 170 L144 170 L144 86 L160 100 L182 80 L156 50 L134 40 Q100 62 66 40Z',
+  moletom:'M74 42 Q76 14 100 14 Q124 14 126 42 L152 50 L170 84 L178 160 L156 164 L146 104 L146 172 L54 172 L54 104 L44 164 L22 160 L30 84 L48 50Z',
+  calca:'M60 30 L140 30 L150 172 L108 172 L100 80 L92 172 L50 172Z',
+  jaqueta:'M74 36 L48 46 L30 82 L24 160 L46 162 L56 100 L56 170 L144 170 L144 100 L154 162 L176 160 L170 82 L152 46 L126 36 L100 66Z',
+  bone:'M40 124 Q40 62 104 60 Q160 62 160 124Z',
+  shorts:'M58 52 L142 52 L154 148 L110 152 L100 100 L90 152 L46 148Z'
+};
+const extra = {
+  camiseta:'<path d="M82 46 Q100 60 118 46" fill="none" stroke="#0004" stroke-width="3"/>',
+  moletom:'<path d="M84 40 Q100 56 116 40" fill="none" stroke="#0005" stroke-width="4"/><path d="M92 50 L90 76 M108 50 L110 76" stroke="#fff8" stroke-width="2"/><path d="M70 128 H130 L124 156 H76Z" fill="#0002"/>',
+  calca:'<path d="M60 42 H140" stroke="#0004" stroke-width="3"/><rect x="56" y="100" width="24" height="26" rx="3" fill="#0002"/><rect x="120" y="100" width="24" height="26" rx="3" fill="#0002"/>',
+  jaqueta:'<path d="M100 66 V170" stroke="#fff9" stroke-width="3"/><path d="M56 150 H144" stroke="#0003" stroke-width="6"/>',
+  bone:'<path d="M100 124 H184 Q182 140 146 140 H100Z" fill="currentColor"/><circle cx="104" cy="60" r="5" fill="#0004"/><path d="M104 60 Q90 90 84 124 M104 60 Q124 90 128 124" stroke="#0003" stroke-width="2" fill="none"/>',
+  shorts:'<path d="M58 64 H142" stroke="#0004" stroke-width="3"/>'
+};
+let uid = 0;
+const garment = (type, color) => {
+  const id = 'g' + (uid++);
+  return `<svg viewBox="0 0 200 200" aria-hidden="true" style="color:${color}"><defs><clipPath id="${id}"><path d="${shapes[type]}"/></clipPath></defs>
+  <ellipse cx="100" cy="184" rx="64" ry="8" fill="#0005"/>
+  <path d="${shapes[type]}" fill="${color}"/>
+  <g clip-path="url(#${id})"><rect x="114" y="0" width="100" height="200" fill="#00000026"/><path d="${shapes[type]}" fill="none" stroke="#ffffff50" stroke-width="5"/></g>
+  ${extra[type]}</svg>`;
+};
+
+const products = [
+  {id:'s1',name:'Moletom oversized Soul',cat:'Street',type:'moletom',color:'#18181b',light:true,price:229.9,sizes:['P','M','G','GG'],tag:'Novo'},
+  {id:'s2',name:'Calça cargo preta',cat:'Street',type:'calca',color:'#1f2024',light:true,price:199.9,sizes:['38','40','42','44']},
+  {id:'s3',name:'Boné aba curva cromo',cat:'Street',type:'bone',color:'#c9ccd4',price:99.9,sizes:['Único']},
+  {id:'g1',name:'Jaqueta puffer prata',cat:'Grife',type:'jaqueta',color:'#d9dce3',price:489.9,sizes:['P','M','G'],tag:'Destaque'},
+  {id:'g2',name:'Camiseta premium logo',cat:'Grife',type:'camiseta',color:'#0d0d0f',light:true,price:179.9,sizes:['P','M','G','GG']},
+  {id:'c1',name:'Camiseta básica branca',cat:'Casual',type:'camiseta',color:'#f4f4f6',price:69.9,sizes:['P','M','G','GG']},
+  {id:'c2',name:'Bermuda moletom cinza',cat:'Casual',type:'shorts',color:'#8e919a',price:119.9,sizes:['P','M','G','GG']},
+  {id:'c3',name:'Calça jeans reta',cat:'Casual',type:'calca',color:'#5b6170',price:169.9,sizes:['38','40','42','44']}
+];
+const cats = ['Tudo','Street','Grife','Casual'];
+const brl = n => n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const $ = i => document.getElementById(i);
+const find = id => products.find(p => p.id === id);
+let state = {cat:'Tudo', pick:{}, bag:[]};
+
+const renderChips = () => {
+  $('chips').innerHTML = cats.map(c => `<button aria-pressed="${c===state.cat}" data-cat="${c}">${c}</button>`).join('');
+};
+const renderGrid = () => {
+  $('grid').innerHTML = products.filter(p => state.cat==='Tudo' || p.cat===state.cat).map(p => {
+    const sel = p.sizes.length===1 ? p.sizes[0] : state.pick[p.id];
+    return `<article class="card">
+      <div class="pic${p.light?' l':''}">${p.tag?`<span class="tag">${p.tag}</span>`:''}${garment(p.type,p.color)}</div>
+      <div class="meta"><span>${p.cat}</span></div>
+      <h3>${p.name}</h3>
+      <span class="price">${brl(p.price)}</span>
+      <div class="sizes" role="group" aria-label="Tamanho">${p.sizes.map(s => `<button data-p="${p.id}" data-s="${s}" aria-pressed="${sel===s}">${s}</button>`).join('')}</div>
+      <button class="add" data-add="${p.id}" ${sel?'':'disabled'}>${sel?'Adicionar à sacola':'Escolha o tamanho'}</button>
+    </article>`;
+  }).join('');
+};
+const orderText = () => {
+  const tot = state.bag.reduce((a,b) => a + b.q*find(b.id).price, 0);
+  return 'Oi, Soul! Quero fazer este pedido:\n' + state.bag.map(b => `• ${b.q}x ${find(b.id).name} (${b.s}) — ${brl(find(b.id).price*b.q)}`).join('\n') + `\nTotal: ${brl(tot)}`;
+};
+const renderBag = () => {
+  $('count').textContent = state.bag.reduce((a,b) => a+b.q, 0);
+  $('total').textContent = brl(state.bag.reduce((a,b) => a + b.q*find(b.id).price, 0));
+  $('items').innerHTML = state.bag.length ? state.bag.map((b,i) => {
+    const p = find(b.id);
+    return `<div class="it"><div class="pic${p.light?' l':''}">${garment(p.type,p.color)}</div>
+      <div><b>${p.name}</b><small>Tamanho ${b.s} · ${brl(p.price)}</small></div>
+      <div class="qty"><button data-dec="${i}" aria-label="Diminuir">−</button><span>${b.q}</span><button data-inc="${i}" aria-label="Aumentar">+</button></div></div>`;
+  }).join('') : '<div class="empty"><img src="img/lua.webp" alt=""><p>Sua sacola está vazia.<br>Escolha um tamanho e adicione uma peça.</p></div>';
+  $('send').setAttribute('aria-disabled', state.bag.length ? 'false' : 'true');
+  window.claude?.hot?.snapshot?.(() => state);
+};
+
+let tt;
+const toast = t => { const e=$('toast'); e.textContent=t; e.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>e.classList.remove('on'),2600); };
+const bag = on => { $('bag').classList.toggle('on',on); $('shade').classList.toggle('on',on); if(on) $('closeBag').focus(); };
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button');
+  if (!t) return;
+  if (t.dataset.cat) { state.cat = t.dataset.cat; renderChips(); renderGrid(); }
+  else if (t.dataset.s) { state.pick[t.dataset.p] = t.dataset.s; renderGrid(); }
+  else if (t.dataset.add) {
+    const id = t.dataset.add, p = find(id), s = p.sizes.length===1 ? p.sizes[0] : state.pick[id];
+    const f = state.bag.find(b => b.id===id && b.s===s);
+    f ? f.q++ : state.bag.push({id, s, q:1});
+    renderBag(); toast('Adicionado à sacola');
+  }
+  else if (t.dataset.inc) { state.bag[+t.dataset.inc].q++; renderBag(); }
+  else if (t.dataset.dec) { const i=+t.dataset.dec; if(--state.bag[i].q<=0) state.bag.splice(i,1); renderBag(); }
+});
+$('send').addEventListener('click', () => {
+  const txt = orderText();
+  try {
+    navigator.clipboard.writeText(txt).then(() => toast('Pedido copiado! Cole no direct do @s0ul2k_'), () => toast('Não deu para copiar. Mande a lista da sacola no direct.'));
+  } catch { toast('Não deu para copiar. Mande a lista da sacola no direct.'); }
+});
+$('openBag').onclick = () => bag(true);
+$('closeBag').onclick = () => bag(false);
+$('shade').onclick = () => bag(false);
+addEventListener('keydown', e => { if (e.key==='Escape') bag(false); });
+
+const start = d => { if (d && d.bag) state = {cat:d.cat||'Tudo', pick:d.pick||{}, bag:d.bag||[]}; renderChips(); renderGrid(); renderBag(); };
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
