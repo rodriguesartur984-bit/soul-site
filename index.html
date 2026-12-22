@@ -61,6 +61,7 @@ nav a:hover{color:#fff;background:#ffffff12}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;display:grid;gap:10px;align-content:start}
 .pic{border-radius:14px;aspect-ratio:1;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 30% 25%,#3a3c44,#16171b 70%)}
 .pic svg{width:76%;height:auto}
+.pic img{width:82%;height:88%;object-fit:contain;filter:drop-shadow(0 10px 14px #0005)}
 .pic.l{background:radial-gradient(circle at 30% 25%,#ffffff,#c4c7cf 75%)}
 .tag{position:absolute;top:10px;left:10px;background:#fff;color:#000;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
 .pic.l .tag{background:#000;color:#fff}
@@ -71,7 +72,7 @@ nav a:hover{color:#fff;background:#ffffff12}
 .sizes button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
 .add{min-height:46px;border-radius:12px;border:0;background:var(--silver);color:#000;font-weight:700}
 .add:disabled{background:#1d1e22;color:var(--soft);cursor:not-allowed}
-.note{font-size:13px;color:var(--soft);margin-top:18px}
+.soon{grid-column:1/-1;color:var(--soft);border:1px dashed var(--line);border-radius:20px;padding:40px 20px;text-align:center}
 
 .soul{background:#0a0a0c;border-block:1px solid var(--line)}
 .soul p{color:var(--soft);font-size:17px;margin-top:16px;max-width:58ch}
@@ -148,7 +149,6 @@ aside>div{padding:16px 20px}
       <div class="chips" id="chips" role="group" aria-label="Filtrar por estilo"></div>
     </div>
     <div class="grid" id="grid"></div>
-    <p class="note">Peças e preços desta vitrine são exemplos, para trocar pelos da Soul.</p>
   </div>
 </section>
 
@@ -231,16 +231,10 @@ const garment = (type, color) => {
 };
 
 const products = [
-  {id:'s1',name:'Moletom oversized Soul',cat:'Street',type:'moletom',color:'#18181b',light:true,price:229.9,sizes:['P','M','G','GG'],tag:'Novo'},
-  {id:'s2',name:'Calça cargo preta',cat:'Street',type:'calca',color:'#1f2024',light:true,price:199.9,sizes:['38','40','42','44']},
-  {id:'s3',name:'Boné aba curva cromo',cat:'Street',type:'bone',color:'#c9ccd4',price:99.9,sizes:['Único']},
-  {id:'g1',name:'Jaqueta puffer prata',cat:'Grife',type:'jaqueta',color:'#d9dce3',price:489.9,sizes:['P','M','G'],tag:'Destaque'},
-  {id:'g2',name:'Camiseta premium logo',cat:'Grife',type:'camiseta',color:'#0d0d0f',light:true,price:179.9,sizes:['P','M','G','GG']},
-  {id:'c1',name:'Camiseta básica branca',cat:'Casual',type:'camiseta',color:'#f4f4f6',price:69.9,sizes:['P','M','G','GG']},
-  {id:'c2',name:'Bermuda moletom cinza',cat:'Casual',type:'shorts',color:'#8e919a',price:119.9,sizes:['P','M','G','GG']},
-  {id:'c3',name:'Calça jeans reta',cat:'Casual',type:'calca',color:'#5b6170',price:169.9,sizes:['38','40','42','44']}
+  {id:'st1',name:'Camiseta oversized God Saves Ayudarme',cat:'Street',img:'img/produtos/polo-ayudarme-preta.webp',light:true,price:185,sizes:['G']}
 ];
 const cats = ['Tudo','Street','Grife','Casual'];
+const pic = p => p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy">` : garment(p.type,p.color);
 const brl = n => n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const $ = i => document.getElementById(i);
 const find = id => products.find(p => p.id === id);
@@ -250,17 +244,18 @@ const renderChips = () => {
   $('chips').innerHTML = cats.map(c => `<button aria-pressed="${c===state.cat}" data-cat="${c}">${c}</button>`).join('');
 };
 const renderGrid = () => {
-  $('grid').innerHTML = products.filter(p => state.cat==='Tudo' || p.cat===state.cat).map(p => {
+  const list = products.filter(p => state.cat==='Tudo' || p.cat===state.cat);
+  $('grid').innerHTML = list.length ? list.map(p => {
     const sel = p.sizes.length===1 ? p.sizes[0] : state.pick[p.id];
     return `<article class="card">
-      <div class="pic${p.light?' l':''}">${p.tag?`<span class="tag">${p.tag}</span>`:''}${garment(p.type,p.color)}</div>
+      <div class="pic${p.light?' l':''}">${p.tag?`<span class="tag">${p.tag}</span>`:''}${pic(p)}</div>
       <div class="meta"><span>${p.cat}</span></div>
       <h3>${p.name}</h3>
       <span class="price">${brl(p.price)}</span>
       <div class="sizes" role="group" aria-label="Tamanho">${p.sizes.map(s => `<button data-p="${p.id}" data-s="${s}" aria-pressed="${sel===s}">${s}</button>`).join('')}</div>
       <button class="add" data-add="${p.id}" ${sel?'':'disabled'}>${sel?'Adicionar à sacola':'Escolha o tamanho'}</button>
     </article>`;
-  }).join('');
+  }).join('') : `<p class="soon">Peças ${state.cat} chegando em breve. Fique de olho no <a href="https://instagram.com/s0ul2k_">@s0ul2k_</a>.</p>`;
 };
 const orderText = () => {
   const tot = state.bag.reduce((a,b) => a + b.q*find(b.id).price, 0);
@@ -271,7 +266,7 @@ const renderBag = () => {
   $('total').textContent = brl(state.bag.reduce((a,b) => a + b.q*find(b.id).price, 0));
   $('items').innerHTML = state.bag.length ? state.bag.map((b,i) => {
     const p = find(b.id);
-    return `<div class="it"><div class="pic${p.light?' l':''}">${garment(p.type,p.color)}</div>
+    return `<div class="it"><div class="pic${p.light?' l':''}">${pic(p)}</div>
       <div><b>${p.name}</b><small>Tamanho ${b.s} · ${brl(p.price)}</small></div>
       <div class="qty"><button data-dec="${i}" aria-label="Diminuir">−</button><span>${b.q}</span><button data-inc="${i}" aria-label="Aumentar">+</button></div></div>`;
   }).join('') : '<div class="empty"><img src="img/lua.webp" alt=""><p>Sua sacola está vazia.<br>Escolha um tamanho e adicione uma peça.</p></div>';
