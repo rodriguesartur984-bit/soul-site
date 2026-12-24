@@ -231,8 +231,16 @@ const garment = (type, color) => {
 };
 
 const products = [
+  {id:'gr1',name:'Suéter Lacoste',cat:'Grife',img:'img/produtos/sueter-listrado-verde.webp',light:true,price:null,sizes:['GG']},
+  {id:'gr2',name:'Camiseta Diesel',cat:'Grife',img:'img/produtos/camiseta-diesel-preta.webp',light:true,price:null,sizes:['M']}
 ];
 const cats = ['Tudo','Street','Grife','Casual'];
+const money = (p, q=1) => p.price == null ? 'Sob consulta' : brl(p.price*q);
+const totalText = () => {
+  const sum = state.bag.reduce((a,b) => a + b.q*(find(b.id).price ?? 0), 0);
+  const open = state.bag.some(b => find(b.id).price == null);
+  return open ? (sum ? brl(sum) + ' + sob consulta' : 'Sob consulta') : brl(sum);
+};
 const pic = p => p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy">` : garment(p.type,p.color);
 const brl = n => n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const $ = i => document.getElementById(i);
@@ -250,23 +258,22 @@ const renderGrid = () => {
       <div class="pic${p.light?' l':''}">${p.tag?`<span class="tag">${p.tag}</span>`:''}${pic(p)}</div>
       <div class="meta"><span>${p.cat}</span></div>
       <h3>${p.name}</h3>
-      <span class="price">${brl(p.price)}</span>
+      <span class="price">${money(p)}</span>
       <div class="sizes" role="group" aria-label="Tamanho">${p.sizes.map(s => `<button data-p="${p.id}" data-s="${s}" aria-pressed="${sel===s}">${s}</button>`).join('')}</div>
       <button class="add" data-add="${p.id}" ${sel?'':'disabled'}>${sel?'Adicionar à sacola':'Escolha o tamanho'}</button>
     </article>`;
   }).join('') : `<p class="soon">${state.cat==='Tudo'?'Novas peças':'Peças '+state.cat} chegando em breve. Fique de olho no <a href="https://instagram.com/s0ul2k">@s0ul2k</a>.</p>`;
 };
 const orderText = () => {
-  const tot = state.bag.reduce((a,b) => a + b.q*find(b.id).price, 0);
-  return 'Oi, Soul! Quero fazer este pedido:\n' + state.bag.map(b => `• ${b.q}x ${find(b.id).name} (${b.s}) — ${brl(find(b.id).price*b.q)}`).join('\n') + `\nTotal: ${brl(tot)}`;
+  return 'Oi, Soul! Quero fazer este pedido:\n' + state.bag.map(b => `• ${b.q}x ${find(b.id).name} (${b.s}) — ${money(find(b.id), b.q)}`).join('\n') + `\nTotal: ${totalText()}`;
 };
 const renderBag = () => {
   $('count').textContent = state.bag.reduce((a,b) => a+b.q, 0);
-  $('total').textContent = brl(state.bag.reduce((a,b) => a + b.q*find(b.id).price, 0));
+  $('total').textContent = totalText();
   $('items').innerHTML = state.bag.length ? state.bag.map((b,i) => {
     const p = find(b.id);
     return `<div class="it"><div class="pic${p.light?' l':''}">${pic(p)}</div>
-      <div><b>${p.name}</b><small>Tamanho ${b.s} · ${brl(p.price)}</small></div>
+      <div><b>${p.name}</b><small>Tamanho ${b.s} · ${money(p)}</small></div>
       <div class="qty"><button data-dec="${i}" aria-label="Diminuir">−</button><span>${b.q}</span><button data-inc="${i}" aria-label="Aumentar">+</button></div></div>`;
   }).join('') : '<div class="empty"><img src="img/lua.webp" alt=""><p>Sua sacola está vazia.<br>Escolha um tamanho e adicione uma peça.</p></div>';
   $('send').setAttribute('aria-disabled', state.bag.length ? 'false' : 'true');
