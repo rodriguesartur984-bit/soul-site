@@ -231,7 +231,6 @@ const garment = (type, color) => {
 };
 
 const products = [
-  {id:'st1',name:'Camiseta oversized God Saves Ayudarme',cat:'Street',img:'img/produtos/polo-ayudarme-preta.webp',light:true,price:185,sizes:['G']}
 ];
 const cats = ['Tudo','Street','Grife','Casual'];
 const pic = p => p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy">` : garment(p.type,p.color);
@@ -255,7 +254,7 @@ const renderGrid = () => {
       <div class="sizes" role="group" aria-label="Tamanho">${p.sizes.map(s => `<button data-p="${p.id}" data-s="${s}" aria-pressed="${sel===s}">${s}</button>`).join('')}</div>
       <button class="add" data-add="${p.id}" ${sel?'':'disabled'}>${sel?'Adicionar à sacola':'Escolha o tamanho'}</button>
     </article>`;
-  }).join('') : `<p class="soon">Peças ${state.cat} chegando em breve. Fique de olho no <a href="https://instagram.com/s0ul2k">@s0ul2k</a>.</p>`;
+  }).join('') : `<p class="soon">${state.cat==='Tudo'?'Novas peças':'Peças '+state.cat} chegando em breve. Fique de olho no <a href="https://instagram.com/s0ul2k">@s0ul2k</a>.</p>`;
 };
 const orderText = () => {
   const tot = state.bag.reduce((a,b) => a + b.q*find(b.id).price, 0);
